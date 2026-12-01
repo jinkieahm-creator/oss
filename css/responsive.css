@@ -1,0 +1,177 @@
+@media (min-width:480px) {  /* 480부터 */
+  #gnbMenu { --bs-offcanvas-width : 480px; }
+}
+
+@media (min-width:576px) {  /* sm */
+}
+
+@media (min-width:768px) {  /* md */
+  .main_visual .carousel-item img { 
+    height: 480px;  
+    object-fit: cover;
+  }
+  .visual_text {
+    top:0;  /* 이미지 전체를 꽉 차게 */
+    padding:0; 
+    display: flex; align-items: center;
+  }
+  .visual_text > div { padding: 0 48px; }
+  .visual_text > div > * { max-width: 50%; } /* 글씨 부분이 50% 이상 오른쪽으로 넘어가지 않게 */
+
+  .visual_text .tit {  font-size: 1.75rem;  /* 28px */ } 
+
+  .issue_link .info { position: absolute; padding: 0 7.2%; }
+  .now h3 { 
+    font-size: 1.25rem; /* 20px */
+    font-weight: 500;
+  }
+  .now .detail { font-size: 0.875rem; }
+  .issue_price { font-size: 1rem; }
+  .issue_price del { font-size:0.875rem; }
+  .issue_price .issue_sale { font-size: 1rem;  }
+
+  /* [추가] brand : md부터 가로형 이미지 */
+  .brand .brand_link img { aspect-ratio: 16 / 7; }
+  .brand .brand_txt { font-size: 3vw; letter-spacing: 2.8px; }
+}
+
+@media (min-width:992px) {  /* lg */
+  :root {--header-h:80px }
+  .logo { position: static; transform: none; }
+  .logo_img { height: 22px; }
+
+  #gnbMenu{ --bs-offcanvas-width:100%; margin-left: 48px;} 
+  
+  #gnb > .nav-item > .nav-link {
+    margin: 0 26px;
+    height: var(--header-h);
+    font-size: 1rem;
+    position: relative;
+  }
+  #gnb > .nav-item > .nav-link::before {
+    position: absolute; content: "";
+    height: 2px; width: 100%;
+    background: var(--osl-green);
+    bottom:18px; left:0; transform: translateX(-50%);
+    transform: scaleX(0);
+    transition: 0.25s;
+  }
+  #gnb > .nav-item > .nav-link:hover::before,
+  #gnb > .nav-item > .nav-link.show::before {
+    transform: scaleX(1);
+  }
+  #gnb > .nav-item > .nav-link.dropdown-toggle::after {
+    display: none;
+  }
+
+  /* 서브메뉴:마우스를 올리면 아래로 슬라이딩 */
+
+  #gnb > .nav-item.dropdown:hover > .nav-link {
+    color: var(--osl-green); }
+  #gnb > .nav-item.dropdown:hover > .nav-link::before {
+    transform: scaleX(1); }
+
+    /* 서브메뉴 내용을 '제품' 글자 시작 위치에 맞춤 로고146+여백 48+메뉴 마진26 + 패딩 4*/
+  #gnb .dropdown-menu > .container-xxl {
+    padding-left: calc( 224px);
+  }
+  .sub_row { display: flex; gap:48px; }
+
+  .header_inner, .nav-item.dropdown { position: static; } /* 서브메뉴 위치 기준을 header로 잡기 위해 중간 relative 해제 */
+  #gnb .dropdown-menu {
+    display: block;
+    position: absolute; left:0; right: 0; top:100%;
+    background: rgba(255,255,255,0.9);
+    margin: 0;
+    padding: 24px 0 40px;
+    /* 펼쳐지기 전 상태 */    
+    clip-path: inset(0 0 100% 0);
+    /* 보여줄 영역만 남기고 나머지는 잘라서 숨기는 속성 */
+    transition: .35s ease-in;
+  }
+  #gnb .nav-item.dropdown:hover > .dropdown-menu {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .mega_col { width: 200px;}
+  /* .mega_col + .mega_col { margin-left: 40px; } */
+  .mega_list { display: block; }
+  .mega_tit { margin-bottom: 8px; }
+  .mega_tit a { color:var(--osl-green); font-weight: 500; }
+
+
+  .milk_banner img { aspect-ratio: 4 /3 ; object-fit: cover; }
+  .milk_swiper { 
+    position: absolute; top:0; bottom: 40px; left: 4px; right: 4px;
+    height: auto; }
+    .milk .milk_item { gap:28px; }
+
+  /* progressbar */
+  .milk .milk_pagination {
+    height: var(--swiper-pagination-progressbar-size, 4px);
+    left: 4px;
+    top: auto;
+    width: calc(100% - 8px);
+    bottom: 8px;
+    --swiper-pagination-color: #000;
+    --swiper-pagination-progressbar-bg-color: #ddd;
+  }
+
+  .now h3 { 
+    font-size: 1rem; 
+  }
+  .now .detail, .now .issue_link .detail { font-size: 0.75rem; }
+  .issue_price { font-size: 1rem; }
+  .issue_price del { font-size:0.875rem; }
+  .issue_price .issue_sale { font-size: 1rem;  }
+
+  .stores .swiper-slide .name {  font-size: 1rem;}
+}
+
+
+
+@media (min-width:1200px) {  /* xl */
+  #gnbMenu{  margin-left: 60px; } 
+  .main_visual .carousel-item img { height: auto; }
+
+  .milk .milk_item { gap:16px; height: auto; }
+  .milk .milk_item figure { width: 50%;  height: auto;  }
+
+  .now h3 { font-size: 1.125rem; line-height: 1.4; }  
+  .issue_price { font-size: 1rem; }
+  .stores .swiper-slide .name { font-size: 1.125rem;}
+
+  /* [추가] brand */
+  .brand .brand_txt { font-size: 2.18rem; } /* 35px */
+}
+
+@media (min-width:1400px) {  /* xxl */
+  .now h3 { font-size: 1.25rem; }  
+}
+
+
+/*  [추가] ============================================
+      완성도 보완 (반응형)
+================================================ */
+@media (min-width:768px) {  /* md */
+  .footer { padding: 56px 0 40px; }
+  .footer_top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .footer_logo img { margin-bottom: 0; height: 64px; }
+  .footer_menu { justify-content: flex-end; }
+  .footer_mid { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+  .info_list { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 0; }
+  .btn_top { right: 24px; bottom: 24px; width: 50px; height: 50px; }
+  .search_input { font-size: 1.25rem; }
+}
+
+@media (min-width:992px) {  /* lg */
+  .search_layer.offcanvas-top { padding: 32px 0 44px; }
+  .search_layer .container-xxl { max-width: 960px; }
+  .stores .swiper-slide figure { aspect-ratio: 16 / 10; }
+  /* stores : lg부터 왼쪽 정렬이라 첫 슬라이드를 제목 줄에 맞춤 */
+  .stores_wrap { padding-left: max(12px, calc((100% - 1320px) / 2 + 12px)); }
+}
+
+@media (min-width:1400px) {  /* xxl */
+  .stores .swiper-slide figure { aspect-ratio: 16 / 9; }
+}

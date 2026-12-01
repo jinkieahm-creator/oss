@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오설록, 차와 제주가 선사하는 삶의 아름다움 - 오설록</title>
+  <meta name="description" content="오설록 메인 페이지 재현 작업 (개인 학습용, Bootstrap 5 + Swiper)">
+
+  <!-- bootsrap 5.3.9 -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <script src="js/bootstrap.bundle.min.js"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/variable/pretendardvariable.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- ================== header ================== -->
+  <header class="fixed-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="header_inner container-xxl">
+
+        <!-- 모바일 메뉴 버튼 -->
+        <button class="navbar-toggler" type="button" 
+          data-bs-toggle="offcanvas" 
+          data-bs-target="#gnbMenu"
+          aria-controls="gnbMenu" aria-label="메뉴열기">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- 로고 -->
+        <h1 class="logo m-0">
+          <a class="navbar-brand m-0 p-0" href="index.html">
+            <img src="img/logo_header.png" alt="오설록" class="logo_img">
+          </a>
+        </h1>
+
+        <!-- 메뉴들(lg이상: 가로메뉴 / lg 미만:오프캔버스) -->        
+        <div id="gnbMenu" class="offcanvas-lg offcanvas-start flex-lg-grow-1" tabindex="-1" aria-label="전체메뉴">
+          <div class="offcanvas-header">
+            <a href="#" class="login_link">로그인</a>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#gnbMenu" aria-label="메뉴 닫기"></button>
+          </div>
+
+          <div class="offcanvas-body d-flex flex-column flex-lg-row justify-content-between  justify-content-lg-start p-lg-0">
+            
+            <ul id="gnb" class="navbar-nav gnb">
+              <li class="nav-item dropdown mega">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">제품</a>
+                <div class="dropdown-menu">
+                  <div class="container-xxl">
+                    <div class="row">
+                      <div class="col-lg-auto mega_col">
+                        <h2 class="mega_tit"><a href="#">티 제품</a></h2>
+                        <ul class="list-unstyled mega_list">
+                          <li><a href="#" class="dropdown-item">베스트</a></li>
+                          <li><a href="#" class="dropdown-item">티 세트</a></li>
+                          <li><a href="#" class="dropdown-item">녹차</a></li>
+                          <li><a href="#" class="dropdown-item">발효차/홍차</a></li>
+                          <li><a href="#" class="dropdown-item">블렌디드티</a></li>
+                          <li><a href="#" class="dropdown-item">허브티</a></li>
+                          <li><a href="#" class="dropdown-item">말차/밀크티</a></li>
+                          <li><a href="#" class="dropdown-item">콤부차/콜드브루 티</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-auto mega_col">
+                        <h2 class="mega_tit"><a href="#">티푸드</a></h2>
+                        <ul class="list-unstyled mega_list">
+                          <li><a href="#" class="dropdown-item">과자/초콜릿</a></li>
+                          <li><a href="#" class="dropdown-item">베이커리</a></li>
+                        </ul>
+                      </div>
+                      <div class="col-lg-auto mega_col">
+                        <h2 class="mega_tit"><a href="#">라이프스타일</a></h2>
+                        <ul class="list-unstyled mega_list">
+                          <li><a href="#" class="dropdown-item">티웨어</a></li>
+                          <li><a href="#" class="dropdown-item">스킨케어</a></li>
+                          <li><a href="#" class="dropdown-item">정기배송</a></li>
+                        </ul>
+                      </div> <!--col-lg-auto mega_col end-->
+                    </div> <!-- row end -->
+                  </div> <!-- container-xxl end -->
+                </div> <!-- dropdown-menu end -->
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">기프트</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a href="#" class="nav-link nav_life dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span>티 라이프<i class="new_dot"></i></span>
+                </a>
+                <div class="dropdown-menu">
+                  <div class="container-xxl">
+                    <ul class="list-unstyled sub_row">
+                      <li><a href="#" class="dropdown-item">
+                        <span>오설록 매거진<i class="new_dot"></i></span></a></li>
+                      <li><a href="#" class="dropdown-item">오설록 헤리티지</a></li>
+                      <li><a href="#" class="dropdown-item">제주 티뮤지엄</a></li>
+                      <li><a href="#" class="dropdown-item">티샵과 티하우스</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">단체 및 기업 구매</a>
+              </li>
+            </ul>
+          </div>
+          
+        </div>
+
+        <!-- 우측 유틸 -->
+        <ul class="util list-unstyled d-flex align-items-center mb-0 ms-auto">
+          <li>
+            <button type="button" class="util_btn" aria-label="검색 열기"
+              data-bs-toggle="offcanvas" data-bs-target="#searchLayer" aria-controls="searchLayer">
+              <img src="img/searche.svg" alt="">
+            </button>
+          </li>
+          <li>
+            <a href="#" class="util_btn util_cart" aria-label="장바구니">
+              <img src="img/cart.svg" alt="">
+              <span class="cart_count" aria-live="polite">0</span>
+            </a>
+          </li>
+          <li class="d-none d-xl-block">
+            <a href="#" class="util_txt">이벤트</a>
+          </li>
+          <li class="d-none d-xl-block">
+            <a href="#" class="util_txt">로그인</a>
+          </li>
+          
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <!-- ================== header END================== -->
+
+  <main class="">
+    <!-- ================== main_visual ================== -->
+    <section class="main_visual">
+      <div id="mainVisual" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <picture>
+              <source media="(max-width:767.98px)" srcset="img/slide1_m.webp">
+              <img src="img/slide1.jpg" alt="2026 오설록 연말결산">
+            </picture>
+            <div class="visual_text">
+              <div class="container-xxl">
+                <p class="peroid">11.17 - 11.30</p>
+                <h2 class="tit">2026 오설록 연말결산</h2>
+                <p class="desc">월/수 특가 ~40% + 홀리데이 한정 사은품까지!</p>
+                <a href="#" class="btn_more d-none d-md-inline-block ">자세히 보기</a>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <picture>
+              <source media="(max-width:767.98px)" srcset="img/slide2_m.webp">
+              <img src="img/slide2.jpg" alt="베스트티 4종 카페인 프리 출시 기념">
+            </picture>
+            <div class="visual_text">
+              <div class="container-xxl">
+                <p class="peroid">11.16 - 12.13</p>
+                <h2 class="tit">베스트티 4종<br>카페인 프리 출시 기념 ~33%</h2>
+                <p class="desc">손종원 셰프가 만든 레시피와 함께 즐거운 미식 되세요</p>
+                <a href="#" class="btn_more d-none d-md-inline-block ">자세히 보기</a>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <picture>
+              <source media="(max-width:767.98px)" srcset="img/slide3_m.webp">
+              <img src="img/slide3.jpg" alt="킨토 전 품목 30% 할인">
+            </picture>
+            <div class="visual_text">
+              <div class="container-xxl">
+                <p class="peroid">11.09 - 11.23</p>
+                <h2 class="tit">킨토 전 품목 30% 할인</h2>
+                <p class="desc">프리미엄 티웨어 킨토를<br>매력적인 가격에 만나보세요</p>
+                <a href="#" class="btn_more d-none d-md-inline-block ">자세히 보기</a>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <picture>
+              <source media="(max-width:767.98px)" srcset="img/slide4_m.webp">
+              <img src="img/slide4.jpg" alt="11월 출석체크">
+            </picture>
+            <div class="visual_text">
+              <div class="container-xxl">
+                <p class="peroid">11.01 - 11.30</p>
+                <h2 class="tit">11월 출석체크</h2>
+                <p class="desc">출첵만으로 얻을 수 있는 혜택!</p>
+                <a href="#" class="btn_more d-none d-md-inline-block ">자세히 보기</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 인디케이터 (md이상에서는 숨김)-->
+        <div class="carousel-indicators d-md-none">
+        <button type="button" data-bs-target="#mainVisual" data-bs-slide-to="0" class="active" aria-current="true" aria-label="1번 배너"></button>
+        <button type="button" data-bs-target="#mainVisual" data-bs-slide-to="1" aria-label="2번 배너"></button>
+        <button type="button" data-bs-target="#mainVisual" data-bs-slide-to="2" aria-label="3번 배너"></button>
+        <button type="button" data-bs-target="#mainVisual" data-bs-slide-to="3" aria-label="4번 배너"></button>
+      </div>
+      
+        <!-- [추가] 배너 번호 + 일시정지 (md 이상) -->
+        <div class="visual_ctrl d-none d-md-flex">
+          <div class="container-xxl">
+            <p class="visual_count m-0"><b class="cur">01</b> / <span class="total">04</span></p>
+            <button type="button" class="visual_pause" aria-label="배너 자동재생 멈춤" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <!-- 양옆 화살표 -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainVisual" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">이전 배너</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainVisual" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">다음 배너</span>
+        </button>
+      </div>
+    </section>
+    <!-- ================== main_visual END ================== -->
+
+    <!-- ================== best_tab ================== -->
+    <nav class="best_tab sticky-top border-bottom d-md-none bg-white">
+      <div class="container-xxl">
+        <ul class="nav flex-nowrap">
+          <li class="nav-item">
+            <a href="#" class="nav-link active">베스트</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">세트</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">티 제품</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">티푸드</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">라이프</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">이벤트</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">출석체크</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- ================== best_tab END ================== -->
+
+    <!-- ================== best_new ================== -->
+    <section class="best_new">
+      <div class="container-xxl">
+        <div class="best_head d-flex justify-content-between mb-1">
+          <h2 class="section_tit">BEST & NEW</h2>
+          <a href="#" class="btn_more d-none d-md-block">전체 보기</a>
+        </div>
+        <div class="swiper bestNew_swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best1.webp" alt="퍼리키 파우치 키링" loading="lazy">
+                <p class="best_name">퍼리키 파우치 키링</p>
+                <p class="best_price">24,000원</p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best2.webp" alt="헤이즐럿 호지차" loading="lazy">
+                <p class="best_name">헤이즐럿 호지차</p>
+                <p class="best_price">11,000원</p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best3.webp" alt="호지차 밀크 스프레드" loading="lazy">
+                <p class="best_name">호지차 밀크 스프레드</p>
+                <p class="best_price">11,500원</p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best4.webp" alt="말차 소금빵 칩" loading="lazy">
+                <p class="best_name">말차 소금빵 칩</p>
+                <p class="best_price">
+                  <del>62,000원</del>
+                  <span class="best_sale">20%</span>49,600원
+                </p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best5.webp" alt="[홀리데이] 티 베리에이션 오 트리 컵 세트" loading="lazy">
+                <p class="best_name">[홀리데이] 티 베리에이션 오 트리 컵 세트</p>
+                <p class="best_price">
+                  <del>62,000원</del>
+                  <span class="best_sale">20%</span>49,600원
+                </p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best6.webp" alt="[홀리데이] 호지 러버 세트" loading="lazy">
+                <p class="best_name">[홀리데이] 호지 러버 세트</p>
+                <p class="best_price">
+                  <del>72,000원</del>
+                  <span class="best_sale">25%</span>54,000원
+                </p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best7.webp" alt="삼다 꿀배 + 동백꽃 티 + 영귤 티" loading="lazy">
+                <p class="best_name">삼다 꿀배 + 동백꽃 티 + 영귤 티</p>
+                <p class="best_price">22,000원</p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best8.webp" alt="[홀리데이] 한라산 녹차 케이크" loading="lazy">
+                <p class="best_name">[홀리데이] 한라산 녹차 케이크</p>
+                <p class="best_price">
+                  <del>15,000원</del>
+                  <span class="best_sale">15%</span>12,750원
+                </p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best9.webp" alt="[홀리데이] 티 에디션 허브가든 트리컵 세트" loading="lazy">
+                <p class="best_name">[홀리데이] 티 에디션 허브가든 트리컵 세트</p>
+                <p class="best_price">
+                  <del>66,000원</del>
+                  <span class="best_sale">25%</span>49,000원
+                </p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best10.webp" alt="[홀리데이] 프리미엄 티 컬렉션 트리 컵 세트" loading="lazy">
+                <p class="best_name">[홀리데이] 프리미엄 티 컬렉션 트리 컵 세트</p>
+                <p class="best_price">
+                  <del>50,000원</del>
+                  <span class="best_sale">22%</span>39,000원
+                </p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best11.webp" alt="[재입고] 무화과 쇼콜라 블랙티" loading="lazy">
+                <p class="best_name">[재입고] 무화과 쇼콜라 블랙티</p>
+                <p class="best_price">11,000원</p>
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="#">
+                <img src="img/best12.webp" alt="삼다 꿀배 + 동백꽃 티 + 영귤 티" loading="lazy">
+                <p class="best_name">삼다 꿀배 + 동백꽃 티 + 영귤 티</p>
+                <p class="best_price">
+                  <del>33,000원</del>
+                  <span class="best_sale">33%</span>22,000원
+                </p>
+              </a>
+            </div>
+          </div>
+          <!-- If we need pagination -->
+          <div class="best_pagination d-lg-none text-center"></div>
+        </div>
+      </div>
+    </section>
+    <!-- ================== best_new END================== -->
+    
+    <!-- ================== milk ================== -->
+    <section class="milk">
+      <div class="container-xxl">
+        <h2 class="section_tit mb-4">겨울을 알리는 따스한 부드러움☃️🤍<br>BEST 밀크티 추천</h2>
+
+        <div class="row g-3 g-lg-2">
+          <figure class="col-lg-6">
+            <a href="#" class="milk_banner">
+              <img src="img/milk00.jpg" alt="말차 밀크티와 호지 밀크티">
+            </a>
+          </figure>
+          <article class="col-lg-6 position-relative">
+            <div class="swiper milk_swiper">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <a href="#" class="milk_item">
+                    <figure><img src="img/milk01.webp" alt="[홀리데이] 밀크티 파티 세트" loading="lazy"></figure>                    
+                    <div class="milk_info">
+                      <p class="milk_name">[홀리데이] 밀크티 파티 세트</p>
+                      <p class="milk_price">
+                        <del>77,000원</del>
+                        <span class="milk_sale">25%</span>57,750원
+                      </p>
+                    </div>
+                  </a>
+                  <button type="button" class="milk_cart btn d-md-none" aria-label="장바구니 담기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#999" class="bi bi-cart" viewBox="0 0 16 16"> <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                  </button>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="milk_item">
+                    <figure><img src="img/milk02.webp" alt="뉴 밀크티 3종 세트" loading="lazy"></figure>                    
+                    <div class="milk_info">
+                      <p class="milk_name">뉴 밀크티 3종 세트</p>
+                      <p class="milk_price">
+                        <del>33,000원</del>
+                        <span class="milk_sale">20%</span>26,400원
+                      </p>
+                    </div>
+                  </a>
+                  <button type="button" class="milk_cart btn d-md-none" aria-label="장바구니 담기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#999" class="bi bi-cart" viewBox="0 0 16 16"> <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                  </button>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="milk_item">
+                    <figure><img src="img/milk03.webp" alt="호지 & 말차 밀크 블렌드 세트" loading="lazy"></figure>                    
+                    <div class="milk_info">
+                      <p class="milk_name">호지 & 말차 밀크 블렌드 세트</p>
+                      <p class="milk_price">
+                        <del>39,000원</del>
+                        <span class="milk_sale">15%</span>33,150원
+                      </p>
+                    </div>
+                  </a>
+                  <button type="button" class="milk_cart btn d-md-none" aria-label="장바구니 담기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#999" class="bi bi-cart" viewBox="0 0 16 16"> <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                  </button>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="milk_item">
+                    <figure><img src="img/milk04.webp" alt="[재입고] 샷 블렌드 쉐이커 키트 + 키링" loading="lazy"></figure>                    
+                    <div class="milk_info">
+                      <p class="milk_name">[재입고] 샷 블렌드 쉐이커 키트 + 키링</p>
+                      <p class="milk_price">
+                        <del>30,000원</del>
+                        <span class="milk_sale">20%</span>24,000원
+                      </p>
+                    </div>
+                  </a>
+                  <button type="button" class="milk_cart btn d-md-none" aria-label="장바구니 담기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#999" class="bi bi-cart" viewBox="0 0 16 16"> <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                  </button>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="milk_item">
+                    <figure><img src="img/milk05.webp" alt="호지차 트리오 세트" loading="lazy"></figure>                    
+                    <div class="milk_info">
+                      <p class="milk_name">호지차 트리오 세트</p>
+                      <p class="milk_price">
+                        <del>34,000원</del>
+                        <span class="milk_sale">15%</span>28,900원
+                      </p>
+                    </div>
+                  </a>
+                  <button type="button" class="milk_cart btn d-md-none" aria-label="장바구니 담기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#999" class="bi bi-cart" viewBox="0 0 16 16"> <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                  </button>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="milk_item">
+                    <figure><img src="img/milk06.webp" alt="말차 스윗 밀크티 세트" loading="lazy"></figure>                    
+                    <div class="milk_info">
+                      <p class="milk_name">말차 스윗 밀크티 세트</p>
+                      <p class="milk_price">
+                        <del>48,000원</del>
+                        <span class="milk_sale">20%</span>38,400원
+                      </p>
+                    </div>
+                  </a>
+                  <button type="button" class="milk_cart btn d-md-none" aria-label="장바구니 담기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#999" class="bi bi-cart" viewBox="0 0 16 16"> <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                  </button>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="milk_item">
+                    <figure><img src="img/milk07.webp" alt="[재입고] 블랙티 티백 세트 3종 60입" loading="lazy"></figure>                    
+                    <div class="milk_info">
+                      <p class="milk_name">[재입고] 블랙티 티백 세트 3종 60입</p>
+                      <p class="milk_price">
+                        <del>34,000원</del>
+                        <span class="milk_sale">10%</span>30,600원
+                      </p>
+                    </div>
+                  </a>
+                  <button type="button" class="milk_cart btn d-md-none" aria-label="장바구니 담기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#999" class="bi bi-cart" viewBox="0 0 16 16"> <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                  </button>
+                </div>
+                <div class="swiper-slide">
+                  <a href="#" class="milk_item">
+                    <figure><img src="img/milk08.webp" alt="달콤한 블랙티 듀오" loading="lazy"></figure>                    
+                    <div class="milk_info">
+                      <p class="milk_name">달콤한 블랙티 듀오</p>
+                      <p class="milk_price">
+                        <del>77,000원</del>
+                        <span class="milk_sale">25%</span>57,750원
+                      </p>
+                    </div>
+                  </a>
+                  <button type="button" class="milk_cart btn d-md-none" aria-label="장바구니 담기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#999" class="bi bi-cart" viewBox="0 0 16 16"> <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>
+                  </button>
+                </div>
+
+              </div>                         
+            </div>  
+            <div class="swiper-pagination milk_pagination"></div>          
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ================== milk END================== -->
+    
+    <!-- ================== now ================== -->
+    <section class="now py-5">
+      <div class="container-xxl">
+        <div class="row gx-2 gy-5 g-lg-2">
+          <article class="col-lg-6 mb-4 mb-lg-0">
+            <h2 class="section_tit mb-4">WEEKLY ISSUE PICK</h2>
+            <a href="#" class="issue_link">
+              <picture>
+                <source media="(max-width:767.98px)" srcset="img/issue_m.webp">
+                <img src="img/issue.webp" alt="티 에디션 허브 가든 6종">
+              </picture>
+              <div class="info">
+                <h3 class="d-none d-md-block mb-md-4 mb-lg-3">오설록 시그니처 무카페인 허브티<br>언제든지 편안한 티타임</h3>
+                <p class="detail mb-md-1">[무카페인] 티 에디션 허브 가든 6종 24입</p>
+                <p class="issue_price">
+                  <del>33,000원</del>
+                  <span class="issue_sale">20%</span>26,400원
+                </p>
+              </div>
+            </a>            
+          </article>
+          <article class="col-lg-6">
+            <h2 class="section_tit mb-4">OSULLOC NOW</h2>
+            <a href="#" class="now_link">
+              <picture>
+                <source media="(max-width:767.98px)" srcset="img/now_m.webp">
+                <img src="img/now.webp" alt="이달의 베스트 리뷰">
+              </picture>
+              <div class="info">
+                <h3 class="mb-4 mb-md-5">이달의 베스트 리뷰</h3>
+                <p class="detail">시그니처 비스킷</p>
+              </div>
+            </a>            
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ================== now END================== -->
+
+    <!-- ================== stores ================== -->
+    <section class="stores">
+      <div class="container-xxl">
+        <h2 class="section_tit mb-4">EXPLORE OUR STORES</h2>
+      </div>
+      <div class="stores_wrap">
+
+        <div class="swiper stores_swiper">        
+        <div class="swiper-wrapper">
+          <!-- Slides -->
+          <a href="#" class="swiper-slide">
+            <figure>
+              <img src="img/stores1.webp" alt="오설록 1979" loading="lazy">
+            </figure>
+            <p class="name">오설록 1979</p>
+          </a>
+          <a href="#" class="swiper-slide">
+            <figure>
+              <img src="img/stores2.webp" alt="제주 오설록 티뮤지엄" loading="lazy">
+            </figure>
+            <p class="name">제주 오설록 티뮤지엄</p>
+          </a>
+          <a href="#" class="swiper-slide">
+            <figure>
+              <img src="img/stores3.webp" alt="티하우스 북촌점" loading="lazy">
+            </figure>
+            <p class="name">티하우스 북촌점</p>
+          </a>
+          <a href="#" class="swiper-slide">
+            <figure>
+              <img src="img/stores4.webp" alt="티하우스 용산파크점" loading="lazy">
+            </figure>
+            <p class="name">티하우스 용산파크점</p>
+          </a>
+          <a href="#" class="swiper-slide">
+            <figure>
+              <img src="img/stores5.webp" alt="티하우스 MMCA" loading="lazy">
+            </figure>
+            <p class="name">티하우스 MMCA</p>
+          </a>
+          <a href="#" class="swiper-slide">
+            <figure>
+              <img src="img/stores6.webp" alt="티하우스 해운대점" loading="lazy">
+            </figure>
+            <p class="name">티하우스 해운대점</p>
+          </a>
+          <a href="#" class="swiper-slide">
+            <figure>
+              <img src="img/stores7.webp" alt="티하우스 김포공항점" loading="lazy">
+            </figure>
+            <p class="name">티하우스 김포공항점</p>
+          </a>
+          <a href="#" class="swiper-slide">
+            <figure>
+              <img src="img/stores8.webp" alt="티하우스 인천공항점 (신세계면세점)" loading="lazy">
+            </figure>
+            <p class="name">티하우스 인천공항점 (신세계면세점)</p>
+          </a>
+        </div>
+        <div class="stores_pagination d-none d-lg-block"></div>
+
+      </div>    
+      </div>
+    </section>
+    <!-- ================== stores END================== -->
+
+    <!-- [추가] ================== brand ================== -->
+    <section class="brand">
+      <div class="container-xxl">
+        <h2 class="section_tit mb-4">BRAND STORY</h2>
+        <a href="#" class="brand_link">
+          <picture>
+            <!-- [추가] md 미만: 모바일 이미지 / 이미지 파일은 img 폴더에 저장 필요 -->
+            <source media="(max-width:767.98px)" srcset="img/brand_m.webp">
+            <img src="img/brand.webp" alt="TEA FROM JEJU ISLAND">
+          </picture>
+          <p class="brand_txt">TEA FROM JEJU ISLAND</p>
+        </a>
+      </div>
+    </section>
+    <!-- [추가] ================== brand END ================== -->
+
+  </main>
+
+  <!-- [추가] ================== footer ================== -->
+  <footer class="footer">
+    <div class="container-xxl">
+
+      <div class="footer_top">
+        <a href="index.html" class="footer_logo"><img src="img/logo_footer.png" alt="오설록"></a>
+        <ul class="footer_menu list-unstyled">
+          <li><a href="#">회사소개</a></li>
+          <li><a href="#">이용약관</a></li>
+          <li><a href="#" class="fw-bold">개인정보처리방침</a></li>
+          <li><a href="#">매장 안내</a></li>
+          <li><a href="#">단체 및 기업 구매</a></li>
+          <li><a href="#">입점·제휴 문의</a></li>
+        </ul>
+      </div>
+
+      <div class="footer_mid">
+        <div class="footer_cs">
+          <h2 class="footer_tit">고객센터</h2>
+          <ul class="cs_links list-unstyled">
+            <li><a href="#">1:1 문의</a></li>
+            <li><a href="#">자주 묻는 질문</a></li>
+            <li><a href="#">주문·배송 조회</a></li>
+          </ul>
+        </div>
+
+        <div class="footer_side">
+          <!-- SNS -->
+          <ul class="sns list-unstyled">
+            <li><a href="#" aria-label="오설록 인스타그램">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="오설록 유튜브">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" class="fill"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="오설록 카카오톡 채널">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.3 3.8-2.5c.6.1 1.2.2 1.9.2 5 0 9-3.1 9-7s-4-6.9-9-6.9z"/></svg>
+            </a></li>
+          </ul>
+
+          <!-- 패밀리 사이트 -->
+          <div class="dropdown family">
+            <button class="family_btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">FAMILY SITE</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">오설록 티뮤지엄</a></li>
+              <li><a class="dropdown-item" href="#">오설록 티하우스</a></li>
+              <li><a class="dropdown-item" href="#">OSULLOC US</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 사업자 정보 : 모바일은 접고 펼치기, md 이상은 항상 보임 -->
+      <div class="footer_info">
+        <button class="info_toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#companyInfo" aria-expanded="false" aria-controls="companyInfo">
+          사업자 정보
+        </button>
+        <div id="companyInfo" class="collapse d-md-block">
+          <dl class="info_list">
+            <div><dt>브랜드</dt><dd>OSULLOC</dd></div>
+            <div><dt>제주 티뮤지엄</dt><dd>제주특별자치도 서귀포시 안덕면 신화역사로 15</dd></div>
+          </dl>
+          <p class="escrow">
+            <img src="img/icon_escrow.webp" alt="" width="36" height="36">
+            <span><b>구매안전서비스</b> 고객님의 안전한 현금 결제를 위해 구매안전서비스를 이용하실 수 있습니다.</span>
+          </p>
+          <p class="study_note">이 페이지는 개인 학습용 재현(클론) 작업으로, 실제 오설록 사이트가 아닙니다. 이미지와 상품 정보의 권리는 오설록에 있습니다.</p>
+        </div>
+      </div>
+
+      <p class="copyright">© OSULLOC. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- [추가] ================== footer END ================== -->
+
+  <!-- [추가] 맨 위로 버튼 -->
+  <button type="button" class="btn_top" aria-label="맨 위로">
+    <img src="img/arrow_up" alt="">
+  </button>
+
+  <!-- [추가] 검색 레이어 (위에서 내려옴) -->
+  <div id="searchLayer" class="offcanvas offcanvas-top search_layer" tabindex="-1" aria-labelledby="searchTitle">
+    <div class="container-xxl">
+      <div class="search_head">
+        <h2 id="searchTitle" class="visually-hidden">상품 검색</h2>
+        <form class="search_form" role="search" action="#">
+          <label for="searchInput" class="visually-hidden">검색어</label>
+          <input id="searchInput" type="search" class="search_input" placeholder="찾으시는 티나 선물을 검색해 보세요" autocomplete="off">
+          <button type="submit" class="search_submit" aria-label="검색"><img src="img/searche.svg" alt=""></button>
+        </form>
+        <button type="button" class="search_close" data-bs-dismiss="offcanvas" aria-label="검색 닫기"><img src="img/close.svg" alt=""></button>
+      </div>
+      <div class="search_keyword">
+        <h3 class="keyword_tit">인기 검색어</h3>
+        <ol class="keyword_list list-unstyled">
+          <li><a href="#"><b>1</b>밀크티</a></li>
+          <li><a href="#"><b>2</b>호지차</a></li>
+          <li><a href="#"><b>3</b>홀리데이 세트</a></li>
+          <li><a href="#"><b>4</b>말차</a></li>
+          <li><a href="#"><b>5</b>무카페인</a></li>
+          <li><a href="#"><b>6</b>티웨어</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- [추가] 장바구니 알림 -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="cartToast" class="toast cart_toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2000">
+      <div class="toast-body"><b class="toast_name"></b> 장바구니에 담았습니다.</div>
+    </div>
+  </div>
+  
+</body>
+</html>
